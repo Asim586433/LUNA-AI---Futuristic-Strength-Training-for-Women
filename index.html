@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>LUNA AI | Futuristic Strength Training for Women</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper JS for testimonial slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0F;
+            background-image: radial-gradient(circle at 25% 0%, rgba(166, 92, 111, 0.08) 0%, rgba(10, 10, 15, 1) 70%);
+            color: #F0F0F0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1A24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A65C6F;
+            border-radius: 10px;
+        }
+
+        /* Glassmorphism base */
+        .glass-card {
+            background: rgba(20, 20, 32, 0.55);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(166, 92, 111, 0.25);
+            border-radius: 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Gradient texts */
+        .gradient-text {
+            background: linear-gradient(135deg, #F5C9D6 0%, #C69C6D 60%, #A65C6F 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 64px;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 42px; }
+            h2 { font-size: 34px; }
+            .container { padding: 0 24px; }
+            section { padding: 70px 0; }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(166,92,111,0.5);
+            color: white;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #A65C6F, #C69C6D);
+            border: none;
+            box-shadow: 0 8px 20px rgba(166,92,111,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(166,92,111,0.5);
+        }
+        .btn-outline:hover {
+            background: rgba(166,92,111,0.2);
+            border-color: #A65C6F;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(166,92,111,0.3) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(60px);
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        /* stats grid */
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            background: rgba(255,255,255,0.02);
+            border-radius: 48px;
+            padding: 28px 16px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .stat-number {
+            font-size: 52px;
+            font-weight: 800;
+            font-family: 'Space Grotesk', monospace;
+            background: linear-gradient(135deg, #fff, #C69C6D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Pricing Cards */
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            margin-top: 48px;
+        }
+        .pricing-card {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(16, 16, 24, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 40px;
+            padding: 36px 28px;
+            transition: all 0.3s;
+            border: 1px solid rgba(166,92,111,0.3);
+        }
+        .pricing-card.featured {
+            border: 1px solid #C69C6D;
+            background: linear-gradient(145deg, rgba(30,25,40,0.8), rgba(20,18,28,0.9));
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .price {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 24px 0;
+        }
+        .price small {
+            font-size: 16px;
+            font-weight: 400;
+        }
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+        .feature-list li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .feature-list i {
+            color: #C69C6D;
+        }
+
+        /* Testimonial Swiper */
+        .testimonial-swiper {
+            width: 100%;
+            padding: 30px 0 60px;
+        }
+        .testimonial-slide {
+            background: rgba(25, 25, 38, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 40px 32px;
+            border: 1px solid rgba(166,92,111,0.3);
+            text-align: center;
+        }
+        .swiper-pagination-bullet-active {
+            background: #C69C6D !important;
+        }
+
+        /* animated sections */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* dynamic UI blocks */
+        .feature-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .dynamic-card {
+            flex: 1;
+            background: rgba(10,10,18,0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 32px;
+            border-left: 4px solid #A65C6F;
+            transition: 0.2s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* FAQ styles */
+        .faq-accordion {
+            margin-top: 40px;
+        }
+        .faq-item {
+            background: rgba(20,20,30,0.6);
+            backdrop-filter: blur(8px);
+            margin-bottom: 16px;
+            border-radius: 24px;
+            padding: 6px 0;
+            border: 1px solid rgba(166,92,111,0.2);
+        }
+        .faq-question {
+            padding: 20px 28px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+        .faq-answer {
+            padding: 0 28px 24px 28px;
+            color: #CCCCDD;
+            display: none;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section with Glassmorphism -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="fade-up">
+                <span style="background: rgba(166,92,111,0.2); padding: 6px 18px; border-radius: 40px; font-size: 14px;">⚡ AI-POWERED FITNESS OS</span>
+                <h1 style="margin-top: 28px;">Your <span class="gradient-text">neural pathway</span><br>to strength & aesthetic physique</h1>
+                <p style="font-size: 20px; max-width: 600px; color: #BCBCCB; margin-bottom: 32px;">LUNA uses intelligent program design, adaptive tracking, and futuristic UI to eliminate guesswork. Built for women who want results, not confusion.</p>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <a href="#pricing" class="btn btn-primary"><i class="fas fa-rocket"></i> Start AI Assessment</a>
+                    <a href="#paths" class="btn btn-outline"><i class="fas fa-play-circle"></i> Explore Paths</a>
+                </div>
+                <div class="trust-line" style="margin-top: 36px; display: flex; gap: 24px; font-size: 14px;">
+                    <span><i class="fas fa-check-circle" style="color:#C69C6D;"></i> No credit card required</span>
+                    <span><i class="fas fa-database"></i> 5,000+ active members</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Statistics Section -->
+    <section>
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>Impact <span class="gradient-text">quantified</span></h2>
+                <p style="max-width: 600px; margin: 0 auto;">Real metrics from women using LUNA's structured system</p>
+            </div>
+            <div class="stats-grid fade-up">
+                <div class="stat-item"><div class="stat-number" data-target="94">0</div><p style="margin-top: 8px;">strength increase (12 wk)</p><small>avg. hip thrust +55lbs</small></div>
+                <div class="stat-item"><div class="stat-number" data-target="87">0</div><p style="margin-top: 8px;">visible muscle definition</p><small>in 12 weeks</small></div>
+                <div class="stat-item"><div class="stat-number" data-target="10000">0</div><p style="margin-top: 8px;">workouts logged monthly</p><small>+240% YoY</small></div>
+                <div class="stat-item"><div class="stat-number" data-target="98">0</div><p style="margin-top: 8px;">member retention rate</p><small>guided path</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Personalized UI Blocks + Problem/Solution fusion -->
+    <section style="background: radial-gradient(ellipse at 30% 50%, rgba(166,92,111,0.08) 0%, transparent 60%);">
+        <div class="container">
+            <div class="fade-up text-center">
+                <h2>AI-driven <span class="gradient-text">personalization</span> engine</h2>
+                <p>Your neural profile adapts in real-time — from beginner to advanced</p>
+            </div>
+            <div class="feature-block fade-up">
+                <div class="dynamic-card"><i class="fas fa-microchip" style="font-size: 38px; color:#C69C6D;"></i><h3 style="margin: 20px 0 12px;">Biometric sync</h3><p>Integrates with wearables & auto-progression logic</p></div>
+                <div class="dynamic-card"><i class="fas fa-chart-line" style="font-size: 38px; color:#C69C6D;"></i><h3 style="margin: 20px 0 12px;">Progressive overload AI</h3><p>Dynamic deload & volume recommendations</p></div>
+                <div class="dynamic-card"><i class="fas fa-moon" style="font-size: 38px; color:#C69C6D;"></i><h3 style="margin: 20px 0 12px;">Recovery optimizer</h3><p>Sleep + fatigue aware training splits</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Choose Your Path: Pricing Cards (Futuristic) -->
+    <section id="pricing">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>Choose your <span class="gradient-text">neural path</span></h2>
+                <p>Three layers of intelligence — from self-guided to full immersion</p>
+            </div>
+            <div class="pricing-grid fade-up" id="paths">
+                <!-- Card 1 -->
+                <div class="pricing-card">
+                    <i class="fas fa-database" style="font-size: 40px;"></i>
+                    <h3 style="margin-top: 12px;">Self Starter</h3>
+                    <p>Structured training program at your own pace.</p>
+                    <div class="price">$47 <small>one-time</small></div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 12-week program (PDF+video)</li>
+                        <li><i class="fas fa-check"></i> Aesthetic physique splits</li>
+                        <li><i class="fas fa-check"></i> Progression cheatsheet</li>
+                        <li><i class="fas fa-check"></i> Private community access</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Start solo →</a>
+                </div>
+                <!-- Card 2 -->
+                <div class="pricing-card featured">
+                    <i class="fas fa-chart-simple" style="font-size: 40px;"></i>
+                    <div style="background: #C69C6D20; display: inline-block; padding: 4px 16px; border-radius: 40px; font-size: 12px;">🔥 MOST POPULAR</div>
+                    <h3 style="margin-top: 12px;">Lifestyle Athlete</h3>
+                    <p>Monthly coaching + app-based tracking.</p>
+                    <div class="price">$29 <small>/ month</small></div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Full app tracking & analytics</li>
+                        <li><i class="fas fa-check"></i> Monthly check-ins & updates</li>
+                        <li><i class="fas fa-check"></i> Coach messaging (48h)</li>
+                        <li><i class="fas fa-check"></i> Program updates every 4 weeks</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">Join the app →</a>
+                </div>
+                <!-- Card 3 -->
+                <div class="pricing-card">
+                    <i class="fas fa-gem" style="font-size: 40px;"></i>
+                    <h3 style="margin-top: 12px;">Guided Transformation</h3>
+                    <p>Best value: program + coaching + AI support</p>
+                    <div class="price">$79 <small>/ month</small></div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Everything in Lifestyle</li>
+                        <li><i class="fas fa-check"></i> Biweekly video coach review</li>
+                        <li><i class="fas fa-check"></i> Custom program adjustments</li>
+                        <li><i class="fas fa-check"></i> Nutrition + lifting sync guide</li>
+                        <li><i class="fas fa-check"></i> Priority support & form analysis</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Go guided →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Slider (Swiper JS) -->
+    <section>
+        <div class="container">
+            <div class="fade-up text-center">
+                <h2><span class="gradient-text">Voices</span> from the grid</h2>
+                <p>Trusted by 5,000+ women</p>
+            </div>
+            <div class="swiper testimonial-swiper fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide testimonial-slide"><i class="fas fa-quote-right" style="font-size: 32px; opacity: 0.6; margin-bottom: 20px; display: inline-block;"></i><p style="font-size: 18px;">“The AI-guided progression finally made me stop stalling. My glutes & shoulders transformed in 10 weeks.”</p><span style="display: block; margin-top: 20px; font-weight: 600;">— Olivia, 31</span><span>🌟 5.0</span></div>
+                    <div class="swiper-slide testimonial-slide"><i class="fas fa-quote-right" style="font-size: 32px; opacity: 0.6; margin-bottom: 20px;"></i><p style="font-size: 18px;">“Never felt so strong. The app removes confusion and I actually enjoy tracking.”</p><span style="display: block; margin-top: 20px; font-weight: 600;">— Maya, 27</span><span>🏆 +40lbs squat</span></div>
+                    <div class="swiper-slide testimonial-slide"><i class="fas fa-quote-right" style="font-size: 32px; opacity: 0.6; margin-bottom: 20px;"></i><p style="font-size: 18px;">“Lifestyle Athlete path gave me accountability without being overwhelmed. Best decision.”</p><span style="display: block; margin-top: 20px; font-weight: 600;">— Chloe, 34</span><span>✨ visible abs</span></div>
+                    <div class="swiper-slide testimonial-slide"><i class="fas fa-quote-right" style="font-size: 32px; opacity: 0.6; margin-bottom: 20px;"></i><p style="font-size: 18px;">“Guided Transformation = fastest results I’ve ever had. Coach fixed my deadlift form remotely.”</p><span style="display: block; margin-top: 20px; font-weight: 600;">— Jess, 29</span><span>💪 strength PR</span></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why This Works: futuristic modular block -->
+    <section>
+        <div class="container">
+            <div class="fade-up text-center">
+                <h2>Why the <span class="gradient-text">LUNA matrix</span> works</h2>
+            </div>
+            <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 32px; margin-top: 48px;">
+                <div class="glass-card" style="padding: 28px;"><i class="fas fa-chart-line" style="font-size: 32px;"></i><h3 style="margin: 16px 0 8px;">Progressive overload AI</h3><p>Auto-recommends weight/reps jumps</p></div>
+                <div class="glass-card" style="padding: 28px;"><i class="fas fa-mobile-alt" style="font-size: 32px;"></i><h3 style="margin: 16px 0 8px;">Omni-device sync</h3><p>App, web, wearables - real-time sync</p></div>
+                <div class="glass-card" style="padding: 28px;"><i class="fas fa-graduation-cap" style="font-size: 32px;"></i><h3 style="margin: 16px 0 8px;">Educational layer</h3><p>You learn the 'why', not just the 'how'</p></div>
+                <div class="glass-card" style="padding: 28px;"><i class="fas fa-chart-simple" style="font-size: 32px;"></i><h3 style="margin: 16px 0 8px;">Aesthetic-science</h3><p>Female physiology optimized volume</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA + Risk Reversal -->
+    <section style="padding: 60px 0;">
+        <div class="container text-center">
+            <div class="glass-card fade-up" style="padding: 64px 32px;">
+                <h2>Deploy your <span class="gradient-text">strength protocol</span> now</h2>
+                <p style="font-size: 18px; max-width: 550px; margin: 20px auto;">Join thousands of women who eliminated guesswork using LUNA's intelligent ecosystem.</p>
+                <a href="#pricing" class="btn btn-primary" style="margin: 20px auto; font-size: 18px;"><i class="fas fa-bolt"></i> Start my AI journey →</a>
+                <div class="risk-text" style="color: #AAA; margin-top: 20px;"><i class="fas fa-shield-alt"></i> 7-day risk-free trial on all plans • Cancel anytime • Instant access</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Glassmorphism) -->
+    <section>
+        <div class="container">
+            <h2 class="text-center fade-up">Intelligence <span class="gradient-text">FAQ</span></h2>
+            <div class="faq-accordion fade-up">
+                <div class="faq-item"><div class="faq-question">Which program is right for me? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">If you're self-disciplined → Self Starter. If you want monthly structure → Lifestyle Athlete. For fastest guided results → Guided Transformation.</div></div>
+                <div class="faq-item"><div class="faq-question">Can beginners join? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolutely. All paths have beginner-friendly entry points, form videos, and ramp-up phases.</div></div>
+                <div class="faq-item"><div class="faq-question">Do I need a gym? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Programs require gym access (dumbbells, barbells, cables). Home modifications included.</div></div>
+                <div class="faq-item"><div class="faq-question">Is there a refund? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">7-day money-back guarantee on all plans. No questions asked.</div></div>
+                <div class="faq-item"><div class="faq-question">How fast will I see results? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Strength gains: 3-4 weeks. Visible body composition changes: 8-12 weeks with consistency.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 LUNA — Neural strength ecosystem. All rights reserved.</p>
+            <div style="margin-top: 16px; display: flex; justify-content: center; gap: 24px;">
+                <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-tiktok"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-up animations
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Animated counter for statistics
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const animateNumbers = () => {
+            statNumbers.forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        el.innerText = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        el.innerText = target;
+                        if(target === 10000) el.innerText = "10k+";
+                        else if(target === 94) el.innerText = "94%";
+                        else if(target === 87) el.innerText = "87%";
+                        else if(target === 98) el.innerText = "98%";
+                    }
+                };
+                updateCounter();
+            });
+        };
+        // Trigger counter when stats section becomes visible
+        const statsSection = document.querySelector('.stats-grid');
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateNumbers();
+                statsObserver.disconnect();
+            }
+        }, { threshold: 0.4 });
+        if(statsSection) statsObserver.observe(statsSection);
+
+        // Swiper Initialization (testimonial slider)
+        const swiper = new Swiper('.testimonial-swiper', {
+            loop: true,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            slidesPerView: 1,
+            spaceBetween: 30,
+            breakpoints: {
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const q = item.querySelector('.faq-question');
+            q.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === "#" || targetId === "") return;
+                const targetElem = document.querySelector(targetId);
+                if (targetElem) {
+                    e.preventDefault();
+                    targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        // Additional dynamic hover for pricing cards
+        const cards = document.querySelectorAll('.pricing-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+                card.style.transition = '0.2s';
+            });
+            card.addEventListener('mouseleave', () => {
+                if(!card.classList.contains('featured')) card.style.transform = 'translateY(0px)';
+                else card.style.transform = 'scale(1.02)';
+            });
+        });
+        // fix featured card scaling
+        const featuredCard = document.querySelector('.pricing-card.featured');
+        if(featuredCard) featuredCard.style.transform = 'scale(1.02)';
+    </script>
+</body>
+</html>
